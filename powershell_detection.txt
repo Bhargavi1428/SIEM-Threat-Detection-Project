@@ -1,0 +1,15 @@
+GET /security-logs/_search
+{
+  "query": {
+    "bool": {
+      "filter": [
+        {"term":{"event_type":"powershell_activity"}}
+      ],
+      "should": [
+        {"match":{"message":"encoded command"}},
+        {"match":{"message":"execution policy bypass"}}
+      ],
+      "minimum_should_match": 1
+    }
+  }
+}

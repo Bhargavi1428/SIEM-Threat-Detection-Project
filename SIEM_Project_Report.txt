@@ -1,0 +1,108 @@
+ SIEM-Based Security Monitoring and Threat Detection
+
+Internship: Elevence Skill Technology  
+Project Category: SOC / Security Operations  
+Tools Used: Elasticsearch, Kibana, Docker Desktop  
+Project Environment: Local Windows 11 lab
+
+ 1. Project Overview
+
+The aim of this project is to build a basic Security Information and Event Management (SIEM) lab using Elasticsearch and Kibana. The project focuses on collecting, storing, searching and analysing security-related log events to identify suspicious activity.
+
+Synthetic security logs were created and indexed to test three detection scenarios: repeated login failures, unusual DNS query lengths and suspicious PowerShell activity. Elasticsearch was used to store and query the logs, while Kibana was used to view and explore the collected events.
+
+ 2. SIEM Lab Setup
+
+The SIEM environment was configured locally on a Windows 11 system using Docker Desktop.
+
+The following components were used:
+
+- Docker Desktop: Used to run Elasticsearch and Kibana as containers.
+- Elasticsearch: Used to store, index and search security log data.
+- Kibana: Used to access the Elasticsearch data, view log events and analyse the results.
+
+A local Elasticsearch index named `security-logs` was created to store the synthetic security events. The index included fields such as timestamp, event type, source IP, username and message.
+
+After starting the services, Elasticsearch connectivity was verified and Kibana was accessed through the local browser.
+
+ 3. Synthetic Log Generation and Ingestion
+
+Synthetic security events were created to simulate different types of suspicious activity in a controlled local environment. These events were indexed into Elasticsearch under the `security-logs` index.
+
+A total of 11 synthetic log documents were added:
+
+- 5 login failure events: Represented repeated failed login attempts from the same source IP address.
+- 3 DNS query events: Represented unusually long DNS query messages.
+- 3 PowerShell activity events: Included two suspicious indicators and one normal administrative activity event.
+
+The logs were successfully indexed and checked using Elasticsearch search and count queries. Kibana Discover was then used to view the collected documents and examine their event types.
+
+All test events were synthetic and were used only for defensive detection practice.
+
+ 4. Detection Rules and Logic
+
+Three basic detection queries were created and tested using Elasticsearch.
+
+ 4.1 Credential Stuffing Detection
+
+This query checks for repeated login failure events from the same source IP address.
+
+- Event type: `login_failure`
+- Detection condition: Five or more failed login events from one IP address.
+- Test result: The query identified source IP `192.168.1.50` with five failed login events.
+
+ 4.2 DNS Query Detection
+
+This query checks DNS events with a query length of 50 characters or more.
+
+- Event type: `dns_query`
+- Detection condition: `query_length` greater than or equal to 50.
+- Test result: Three synthetic DNS events matched the condition, each with a recorded query length of 56 characters.
+
+This is a basic long-query indicator and does not independently confirm DNS tunnelling.
+
+ 4.3 PowerShell Activity Detection
+
+This query searches PowerShell activity messages for two indicators:
+
+- Encoded command
+- Execution policy bypass
+
+Test result: Two synthetic PowerShell events matched the indicators. The normal administrative activity event was not included in the matching results.
+
+These queries demonstrate basic detection logic using synthetic data. Further tuning would be required for reliable real-world detection.
+
+ 5. Testing and Results
+
+The detection queries were executed against the synthetic security logs stored in Elasticsearch.
+
+The following results were observed:
+
+| Test scenario | Expected result | Observed result |
+| Credential stuffing | Identify repeated login failures | 5 events identified from `192.168.1.50` |
+| DNS query detection | Identify long DNS query messages | 3 events matched the length condition |
+| PowerShell activity | Identify the two selected indicators | 2 events matched |
+
+The Elasticsearch queries executed successfully, and the results were reviewed through Kibana Dev Tools and Discover.
+
+Screenshots of the collected logs and detection query results were saved in the project's Screenshots folder as supporting evidence.
+
+ 6. Limitations and Future Improvements
+
+The project was developed as a basic local SIEM lab using synthetic security events. The detection queries demonstrate how selected patterns can be identified, but they have some limitations.
+
+- The project uses synthetic logs rather than live security data.
+- The DNS detection checks query length only and cannot confirm DNS tunnelling by itself.
+- The PowerShell query checks selected message indicators and may not identify every suspicious activity.
+- The credential stuffing query uses a basic threshold and may require further tuning to reduce false positives.
+
+Future improvements could include integrating real security log sources in a properly secured environment, developing more advanced correlation rules, adding alert notifications and improving detection accuracy through additional testing.
+
+ 7. Conclusion
+
+This project provided practical experience in setting up a basic SIEM environment using Elasticsearch and Kibana. It helped demonstrate how security logs can be collected, indexed, searched and analysed to identify selected suspicious activity patterns.
+
+The project also provided an introduction to detection logic for repeated login failures, unusual DNS queries and PowerShell activity. Further development and testing would help improve the detection capabilities of the system.
+
+
+

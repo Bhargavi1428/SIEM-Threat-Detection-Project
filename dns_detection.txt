@@ -1,0 +1,21 @@
+GET /security-logs/_search
+{
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "event_type": "dns_query"
+          }
+        },
+        {
+          "range": {
+            "query_length": {
+              "gte": 50
+            }
+          }
+        }
+      ]
+    }
+  }
+}
